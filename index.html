@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto PostPilot</title>
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    :root{--w:900px;}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:#f6f7fb;margin:0;color:#111}
+    a{color:#111}
+    .wrap{max-width:var(--w);margin:0 auto;padding:28px 16px}
+    .logo{font-weight:800;font-size:28px}
+    header{text-align:center;margin-bottom:8px}
+    .sub{color:#555}
+    .block{margin:18px auto;padding:22px;border-radius:16px;border:2px solid #111;box-shadow:4px 4px 0 #111;transition:.15s;cursor:pointer;text-decoration:none;display:block;color:#111}
+    .block:hover{transform:translateY(-2px);box-shadow:8px 8px 0 #111}
+    .purple{background:#c4b5fd}
+    .yellow{background:#fde68a}
+    .blue{background:#bae6fd}
+    .green{background:#bbf7d0}
+    .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px auto}
+    @media (max-width:780px){.plans{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+    .price{font-size:32px;font-weight:800}
+    button{padding:12px 16px;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer}
+    .starter{background:#2563eb;color:#fff}
+    .business{background:#16a34a;color:#fff}
+    .pill{display:inline-block;border:2px solid #111;border-radius:999px;padding:8px 14px;box-shadow:4px 4px 0 #111}
+    .card-body{line-height:1.6}
+    footer{margin:40px 0 24px;text-align:center;color:#777}
+    .back{display:inline-block;margin:10px 0}
+  </style>
+  <script>
+    const STRIPE_PK = "pk_test_TAVO_STRIPE_PUBLIC_KEY";
+    const STARTER_PRICE = "price_123STARTER";
+    const BUSINESS_PRICE = "price_456BUSINESS";
+    let stripe;
+    document.addEventListener('DOMContentLoaded', ()=>{ stripe = Stripe(STRIPE_PK); });
+    function checkout(priceId){
+      stripe.redirectToCheckout({
+        lineItems:[{price:priceId,quantity:1}],
+        mode:'subscription',
+        successUrl: window.location.origin + '/success.html',
+        cancelUrl: window.location.origin + '/cancel.html'
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <header class="wrap">
+    <div class="logo">Auto PostPilot</div>
+    <div class="sub">AI automatizacijos, el. laiškų asistentai ir socialinis autopostingas – viskas vienoje vietoje.</div>
+  </header>
+
+  <main class="wrap">
+    <a class="block purple" href="automations.html">
+      <h2>Automatizacijos (Gmail → AI → Notion/CRM)</h2>
+      <p>Automatiniai atsakymai, RFQ/RFI apdorojimas, duomenų ištrauka ir įrašymas į Notion/CRM + statusų valdymas.</p>
+      <strong>Sužinoti daugiau →</strong>
+    </a>
+
+    <a class="block yellow" href="chatbots.html">
+      <h2>AI Chatbotai klientų aptarnavimui</h2>
+      <p>24/7 atsakymai svetainėje, WhatsApp, Messenger ir el. paštu; HSE/RAMS dokumentų bei projektų Q&amp;A.</p>
+      <strong>Sužinoti daugiau →</strong>
+    </a>
+
+    <a class="block blue" href="autoposting.html">
+      <h2>Auto-Posting & Scheduling</h2>
+      <p>Vienu paspaudimu – į FB/IG/X/LinkedIn. Šablonai, kalendorius, UTM, media biblioteka.</p>
+      <strong>Sužinoti daugiau →</strong>
+    </a>
+
+    <a class="block green" href="analytics.html">
+      <h2>Analitika ir ataskaitos</h2>
+      <p>AI suvestinės: užklausos, konversijos, atsakymo laikas, kampanijų ROI. “Manager view” kartą per savaitę.</p>
+      <strong>Sužinoti daugiau →</strong>
+    </a>
+
+    <div class="wrap">
+      <h1>Prenumeratos planai</h1>
+      <div class="plans">
+        <div class="card">
+          <h2>Starter</h2>
+          <p class="card-body">Iki 500 el. laiškų/mėn, 1 kanalas autoposting, bazinė analitika</p>
+          <div class="price">200 €/mėn</div>
+          <button class="starter" onclick="checkout(STARTER_PRICE)">Užsisakyti</button>
+        </div>
+        <div class="card">
+          <h2>Business</h2>
+          <p class="card-body">Iki 2000 el. laiškų/mėn, 4 kanalai autoposting, pažangi analitika, SLA</p>
+          <div class="price">500 €/mėn</div>
+          <button class="business" onclick="checkout(BUSINESS_PRICE)">Užsisakyti</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span id="y"></span> Auto PostPilot</footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
